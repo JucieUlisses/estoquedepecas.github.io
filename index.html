@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Compras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="export-import">
+  <button onclick="exportarCSV()">Exportar CSV</button>
+  <input type="file" id="importarArquivo" accept=".csv" onchange="importarCSV(event)">
+</div>
+
+
+<h1>Controle de Compras e Serviços</h1>
+
+<form id="formCompra">
+
+    <div class="grid-form">
+        <div>
+            <label>Data</label>
+            <input type="date" id="data" required>
+        </div>
+
+        <div>
+            <label>Descrição da Peça</label>
+            <input type="text" id="descricao" list="listaDescricoes" required>
+            <datalist id="listaDescricoes"></datalist>
+        </div>
+
+        <div>
+            <label>Peças (valor)</label>
+            <input type="number" id="pecas" required>
+        </div>
+
+        <div>
+           <label>Fornecedor</label>
+            <input type="text" id="fornecedor" list="listaFornecedores">
+            <datalist id="listaFornecedores"></datalist>
+
+
+        </div>
+
+        <div>
+            <label>Mão de Obra</label>
+            <input type="number" id="maoObra" required>
+        </div>
+
+        <div>
+            <label>Data do Serviço</label>
+            <input type="date" id="dataServico">
+        </div>
+
+        <div>
+            <label>Cliente</label>
+            <input type="text" id="cliente" list="listaClientes">
+            <datalist id="listaClientes"></datalist>
+
+        </div>
+
+        <div>
+            <label>Entrada</label>
+            <input type="number" id="entrada" value="0">
+        </div>
+
+        <div class="full botao-centralizado">
+            <button type="submit">Salvar</button>
+        </div>
+    </div>
+
+</form>
+
+
+<hr>
+
+<div class="pesquisa-wrapper">
+    <h2>Pesquisar</h2>
+
+    <input type="text" id="pesquisa" placeholder="Digite cliente ou fornecedor">
+
+    <div class="button-group pesquisa-botoes">
+<button onclick="pesquisar()">Pesquisar</button>
+<button onclick="mostrarTodos()">Mostrar todos</button>
+    </div>
+</div>
+
+
+<hr>
+
+<h2>Compras Registradas</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Data</th>
+        <th>Descrição da Peça</th>
+        <th>Data do Serviço</th>
+        <th>Cliente</th>
+        <th>Total</th>
+        <th>Entrada</th>
+        <th>Restante</th>
+        <th>Saldo após Entrada</th>
+        <th>Status</th>
+        <th>Ações</th>
+    </tr>
+</thead>
+
+    <tbody id="tabelaCompras"></tbody>
+</table>
+
+<hr>
+
+<div id="relatorios-container">
+    <h2>Relatórios</h2>
+    <div class="relatorio-anual">
+    <div class="filtro-ano">
+        <label>Ano:</label>
+        <input type="number" id="anoRelatorio" placeholder="2025">
+    </div>
+
+    <div class="botoes-relatorio-anual">
+        <button onclick="relatorioAnualPecas()">Peças Compradas (Anual)</button>
+        <button onclick="relatorioAnualServicos()">Serviços (Anual)</button>
+    </div>
+</div>
+
+
+<div class="filtro-mes">
+    <label for="mesRelatorio"><strong>Mês do relatório:</strong></label>
+    <input type="month" id="mesRelatorio">
+</div>
+
+<div class="filtro-semana">
+    <label for="semanaRelatorio"><strong>Semana:</strong></label>
+   <select id="semanaRelatorio">
+    <option value="">Selecione a semana</option>
+    <option value="1">Semana 1 (1 a 7)</option>
+    <option value="2">Semana 2 (8 a 14)</option>
+    <option value="3">Semana 3 (15 a 21)</option>
+    <option value="4">Semana 4 (22 ao fim do mês)</option>
+</select>
+
+</div>
+
+
+    <button onclick="relatorioSemanal()">Compras Semanais</button>
+    <button onclick="relatorioMensal()">Compras Mensais</button>
+    <button onclick="relatorioFornecedor()">Por Fornecedor</button>
+    <button onclick="relatorioEstoque()">Peças em Estoque</button>
+    <button onclick="relatorioDebitos()">Clientes em Débito</button>
+    <button onclick="relatorioFinanceiroMensal()">Financeiro Mensal</button>
+    <button onclick="graficoFinanceiroMensal()">Gráfico Financeiro Mensal</button>
+
+
+    <div>
+        
+    </div>
+        <pre id="relatorio"></pre>
+        
+        <canvas id="graficoFinanceiro" width="700" height="400"></canvas>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

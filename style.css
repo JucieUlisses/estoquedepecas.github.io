@@ -1,0 +1,389 @@
+/* Variáveis de Cores e Estilo */
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #6b7280;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+}
+
+/* Configuração Geral */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza tudo horizontalmente */
+}
+
+/* Export/Import */
+.export-import {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.export-import button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #3a86ff;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(58,134,255,0.08);
+  transition: background 0.2s;
+}
+.export-import button:hover {
+  background: #265d97;
+}
+.export-import input[type="file"] {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    gap: 16px;
+}
+
+/* Campos ocupando duas colunas (opcional) */
+.grid-form .full {
+    grid-column: span 2;
+}
+
+/* Mobile: uma coluna só */
+@media (max-width: 600px) {
+    .grid-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.botao-centralizado {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.botao-centralizado button {
+    min-width: 200px;
+}
+
+h1, h2 {
+    color: #111827;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Container de Botões Lado a Lado e Centralizados */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;       /* Quebra linha no celular */
+    justify-content: center; /* Centraliza no meio da página */
+    gap: 12px;             /* Espaço entre os botões */
+    margin: 20px 0;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Estilo Moderno dos Botões */
+button, .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px; /* Mantém os botões com tamanho consistente */
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Variação para botão de "Outros" ou secundário */
+button.secondary {
+    background: var(--secondary);
+}
+
+.filtro-mes {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    align-items: center;
+    margin: 15px 0;
+}
+
+.filtro-mes label {
+    margin-right: 8px;
+}
+
+.filtro-mes input {
+    width: 160px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.filtro-semana {
+    margin: 10px 0;
+    text-align: center;
+}
+/* Formulário Moderno */
+form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Tabela Responsiva */
+.table-container {
+    width: 100%;
+    max-width: 900px;
+    overflow-x: auto; /* Scroll lateral se a tabela for grande */
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px; /* Garante que a tabela não esmague o conteúdo */
+    font-size: 0.8rem;
+}
+th, td {
+    padding: 4px 4px;     /* mais compacto */
+    font-size: 0.82rem;
+    line-height: 1.1;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f9fafb;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 6px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+td {
+    padding: 8px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    color: #374151;
+}
+
+tr:hover {
+    background-color: #f3f4f6;
+}
+
+/* Badges de Status (mais compactos) */
+.debito, .quitado, .estoque {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    line-height: 1;
+    vertical-align: middle;
+    height: 20px;
+}
+
+/* STATUS */
+.quitado {
+    color: #065f46;
+    background: #d1fae5;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.debito {
+    color: #7f1d1d;
+    background: #fee2e2;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.estoque {
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+/* Botões de ações na tabela (Editar / Excluir) */
+table td > button {
+    padding: 4px 8px;
+    min-width: 44px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    margin: 0 4px;
+    box-shadow: none;
+}
+
+table td > button:first-child {
+    background: var(--primary);
+    color: #fff;
+}
+
+table td > button:last-child {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Console / Logs */
+pre {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;              /* 👈 CENTRALIZA */
+    overflow-x: auto;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+
+/* Ajustes para Telas Pequenas (Mobile) */
+@media (max-width: 600px) {
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 100%; /* Botões ocupam largura total no celular */
+    }
+    
+    form {
+        padding: 15px;
+    }
+}
+/* ===============================
+   AJUSTE DO RELATÓRIO AO TAMANHO DOS BOTÕES
+================================ */
+
+.relatorio-anual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centraliza horizontal */
+    justify-content: center;
+    margin: 20px 0;
+    gap: 12px;
+}
+
+.filtro-ano {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filtro-ano input {
+    width: 90px;
+    text-align: center;
+}
+
+.botoes-relatorio-anual {
+    display: flex;
+    gap: 10px;
+}
+
+
+.relatorios-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#relatorio {
+    margin-top: 12px;   /* separa dos botões */
+}
+
+.pesquisa-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pesquisa-wrapper input {
+    max-width: 400px;
+}
+
+.pesquisa-botoes {
+    justify-content: center; /* garante centralização */
+}
